@@ -1,0 +1,20 @@
+{
+  "name": "se-primer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YZM301 Ödev 6 — SE Primer: Pazartesi 08:00. Oynanan bir yazılım mühendisliği kitabı.",
+  "scripts": {
+    "start": "node scripts/serve.mjs 5173",
+    "test": "start-server-and-test start http://localhost:5173 cy:run",
+    "cy:run": "cypress run --spec \"cypress/e2e/profile.cy.js,cypress/e2e/paths.cy.js,cypress/e2e/tutor.cy.js\" --config video=false",
+    "cy:demo": "cypress run --browser edge --spec cypress/e2e/demo.cy.js",
+    "cy:open": "cypress open",
+    "eval": "node eval/run-eval.mjs",
+    "eval:offline": "node eval/run-eval.mjs --offline",
+    "eval:score": "node eval/score.mjs"
+  },
+  "devDependencies": {
+    "cypress": "15.21.1",
+    "start-server-and-test": "^2.0.12"
+  }
+}
