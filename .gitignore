@@ -1,4 +1,6 @@
 node_modules/
 cypress/screenshots/
 cypress/downloads/
+cypress/videos/*
+!cypress/videos/demo.cy.js.mp4
 .env

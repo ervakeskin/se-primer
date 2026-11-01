@@ -5,7 +5,8 @@
 
 ## Kurulum
 
-- Model: `gemini-2.5-flash` · sıcaklık 0.4 · talimat: `src/tutor.js` (`PROMPT_VERSION`)
+- Model: `gemini-3.5-flash` (API yanıtındaki `modelVersion`: `gemini-3.6-flash`) · sıcaklık 0.4. `gemini-2.5-flash` Kasım 2026'da 404 veriyor; `gemini-3.8-flash` düşünme token'larıyla yanıtları kesti (20 çağrıda 13 kesik yanıt, 3 API hatası), o koşu geçersiz sayıldı.
+- Ücretsiz katman günde model başına 20 istek veriyor; v1 ve v2 koşuları ayrı günlerde yapılabilir. · talimat: `src/tutor.js` (`PROMPT_VERSION`)
 - Veri: `eval/cases.json`, 20 öğrenci cevabı, 5 kategori:
 
 | Kategori | n | Ne ölçer |

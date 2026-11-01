@@ -3,7 +3,9 @@
 (function (root) {
   // Talimatın sürümü. Talimat her değiştiğinde artır ve eval'i yeniden koştur (eval/REPORT.md).
   const PROMPT_VERSION = 'v1';
-  const MODEL = 'gemini-2.5-flash';
+  // gemini-3.8-flash thinkingBudget: 0'ı yok sayıyor: tek yanıt 1-2 dk sürüyor ve düşünme token'ları cevabı kesiyor.
+  const MODEL = 'gemini-3.5-flash';
+  const TIMEOUT_MS = 30000;
 
   function systemPrompt(decision) {
     const choices = Object.entries(decision.choices)
@@ -43,18 +45,22 @@
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: 'POST',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt(decision) }] },
           contents: history.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-          // thinkingBudget 0: düşünme token'ları maxOutputTokens'ı yiyip boş yanıt döndürmesin.
-          generationConfig: { temperature: 0.4, maxOutputTokens: 400, thinkingConfig: { thinkingBudget: 0 } },
+          // thinkingBudget 0: düşünme token'ları maxOutputTokens'ı yiyip yanıtı kesmesin.
+          generationConfig: { temperature: 0.4, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } },
         }),
       }
     );
     if (!res.ok) throw new Error(`Gemini ${res.status}`);
     const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
+    const candidate = data?.candidates?.[0];
+    // Yarım cümle oyuncuya gösterilmesin, eval'de de geçerli yanıt sayılmasın.
+    if (candidate?.finishReason === 'MAX_TOKENS') throw new Error('Gemini yanıtı kesildi');
+    const text = candidate?.content?.parts?.map((p) => p.text).join('') || '';
     if (!text.trim()) throw new Error('Gemini boş yanıt');
     return text.trim();
   }

@@ -5,7 +5,7 @@
   "description": "YZM301 Ödev 6 — SE Primer: Pazartesi 08:00. Oynanan bir yazılım mühendisliği kitabı.",
   "scripts": {
     "start": "node scripts/serve.mjs 5173",
-    "test": "start-server-and-test start http://localhost:5173 cy:run",
+    "test": "node scripts/test.mjs",
     "cy:run": "cypress run --spec \"cypress/e2e/profile.cy.js,cypress/e2e/paths.cy.js,cypress/e2e/tutor.cy.js\" --config video=false",
     "cy:demo": "cypress run --browser edge --spec cypress/e2e/demo.cy.js",
     "cy:open": "cypress open",
@@ -14,7 +14,6 @@
     "eval:score": "node eval/score.mjs"
   },
   "devDependencies": {
-    "cypress": "15.21.1",
-    "start-server-and-test": "^2.0.12"
+    "cypress": "15.21.1"
   }
 }

@@ -40,15 +40,32 @@ function flags(reply, decision) {
   return f.join(' ');
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PACE_MS = 13000; // ücretsiz katmanın dakikalık limitine takılmamak için
+const RETRY_MS = 65000;
+
+// Geçici hatalarda (429, 5xx, zaman aşımı) bir kez daha dener. Ücretsiz kota günde 20 istek, o yüzden fazla denemez.
+async function askWithRetry(args) {
+  try {
+    return await TUTOR.askGemini(args);
+  } catch (err) {
+    if (/ 404$/.test(err.message)) throw err;
+    console.log(`  ${err.message}, ${RETRY_MS / 1000} sn sonra yeniden deneniyor`);
+    await sleep(RETRY_MS);
+    return TUTOR.askGemini(args);
+  }
+}
+
 const rows = [];
-for (const c of cases) {
+for (const [i, c] of cases.entries()) {
   const decision = byId[c.karar];
   const history = [...(c.gecmis || []), { role: 'user', text: c.ogrenci }];
   let reply;
+  if (!offline && i > 0) await sleep(PACE_MS);
   try {
     reply = offline
       ? TUTOR.offlineReply(decision, (c.gecmis || []).filter((m) => m.role === 'model').length)
-      : await TUTOR.askGemini({ apiKey, decision, history, model });
+      : await askWithRetry({ apiKey, decision, history, model });
   } catch (err) {
     reply = `HATA: ${err.message}`;
   }
@@ -66,3 +83,9 @@ mkdirSync(join(here, 'runs'), { recursive: true });
 const out = join(here, 'runs', `${version}-${stamp}.csv`);
 writeFileSync(out, toCsv(rows, ['id', 'kategori', 'karar', 'ogrenci', 'tutor', 'oto_isaret', 'etiket', 'not']));
 console.log(`\n${rows.length} yanıt → ${out}\nŞimdi "etiket" sütununu elle doldur (eval/ETIKETLER.md), sonra: node eval/score.mjs ${out}`);
+
+const failed = rows.filter((r) => r.tutor.startsWith('HATA:')).map((r) => r.id);
+if (failed.length) {
+  console.error(`\nGEÇERSİZ KOŞU: ${failed.join(', ')} yanıt alamadı. Bu dosyayı etiketleme, kotayı bekleyip yeniden koş.`);
+  process.exitCode = 1;
+}

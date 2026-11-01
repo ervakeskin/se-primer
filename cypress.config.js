@@ -9,6 +9,8 @@ module.exports = defineConfig({
     supportFile: false,
     video: true,
     videoCompression: false,
+    // Testler repodaki demo videosunu silmesin.
+    trashAssetsBeforeRuns: false,
     screenshotOnRunFailure: true,
   },
 });
