@@ -1,6 +1,8 @@
 # DESIGN.md — SE Primer
 
-> Bu dosya tasarım spec'idir. Google Stitch'in ürettiği DESIGN.md geldiğinde **token değerlerini onunkiyle değiştir**, ama bölüm başlıklarını ve "Kurallar" kısmını koru: AI Studio'ya giden bağlam budur.
+> Bu dosya tasarım spec'idir. Token değerleri Google Stitch'in ürettiği [design/stitch/DESIGN.stitch.md](design/stitch/DESIGN.stitch.md) dosyasından alındı; bölüm başlıkları ve "Kurallar" korundu. Ekranlar: `design/stitch/*.png`.
+>
+> Stitch ekranlarındaki "POST-MORTEM", "3/3 BAŞARILI", "NÖBET DEVİR NOTU" ve her profilde görünen sayaç spec'te yok; uygulamaya alınmaz. Metinlerin tek kaynağı `src/story.js`.
 
 ## Ruh hâli
 
@@ -8,18 +10,22 @@ Gece nöbetindeki bir hastane bilgi işlem odası: koyu lacivert arka plan, moni
 
 ## Renk token'ları
 
-| Token | Açık | Koyu | Kullanım |
-|---|---|---|---|
-| `--bg` | `#F6F7FB` | `#0E1A2B` | Sayfa arka planı |
-| `--surface` | `#FFFFFF` | `#16263D` | Kart, sahne kutusu |
-| `--ink` | `#13233A` | `#E8EEF7` | Ana metin |
-| `--ink-soft` | `#4A5A70` | `#A9B7CB` | İkincil metin |
-| `--brand` | `#1D3A6E` | `#8FB3FF` | Başlık, birincil buton |
-| `--alert` | `#F07A1A` | `#FF9A47` | Karar etiketi, zamanlayıcı, kötü son vurgusu |
-| `--ok` | `#1F8A5B` | `#4CC38A` | İyi son, "Ne oldu" olumlu |
-| `--line` | `#DCE2EC` | `#2A3D59` | Kenarlık |
+Yalnızca koyu tema.
 
-Kontrast: tüm metin/arka plan çiftleri WCAG AA (≥ 4.5:1).
+| Token | Değer | Kullanım |
+|---|---|---|
+| `--bg` | `#0E1A2B` | Sayfa arka planı |
+| `--surface` | `#152438` | Sahne kutusu, zaman çizelgesi |
+| `--surface-action` | `#1C2F48` | Seçenek kartı, chip |
+| `--ink` | `#E2E8F0` | Ana metin |
+| `--ink-soft` | `#94A3B8` | İkincil metin |
+| `--alert` | `#F07A1A` | Karar etiketi, zamanlayıcı, birincil buton, kötü son |
+| `--on-alert` | `#0E1A2B` | Turuncu buton üzerindeki metin |
+| `--ok` | `#34D399` | İyi son başlığı (Stitch: `emerald-400`) |
+| `--telemetry` | `#38BDF8` | Saat, log etiketi |
+| `--line` | `#243B5A` | Kenarlık |
+
+Kontrast ölçüldü: metin/arka plan çiftlerinin en düşüğü `--ink-soft` / `--surface-action` 5,29:1, yani WCAG AA (≥ 4.5:1).
 
 ## Tipografi
 
