@@ -14,7 +14,7 @@ Takıldığında bir AI tutor'a soruyorsun; tutor cevabı söylemiyor, soru soru
 
 | Teslim | Link |
 |---|---|
-| Çalışan uygulama (AI Studio) | _(link)_ |
+| Çalışan uygulama (AI Studio) | https://aistudio.google.com/apps/6d3278b9-49b2-4e1e-81e8-ddbcc3b097d1 (erişim kısıtlı: yalnızca eklenen hesaplar açabilir) |
 | Demo videosu (60 sn, Cypress) | _(link)_ |
 | GitHub repo | _(link)_ |
 
@@ -68,7 +68,7 @@ index.html, src/        referans uygulama
 eval/                   20 öğrenci cevabı, koşturucu, puanlayıcı, etiket kılavuzu, rapor
 cypress/e2e/            E2E testleri ve demo
 docs/                   Stitch/AI Studio adımları, kullanıcı testi raporu
-design/stitch/          Stitch ekranları ve DESIGN.md (eklenecek)
+design/stitch/          Stitch ekranları ve DESIGN.md
 ```
 
 ## Kaynakça
